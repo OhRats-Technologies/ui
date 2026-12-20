@@ -1,4 +1,4 @@
-FROM alpine:3.22 AS assets
+FROM alpine:3.25 AS assets
 WORKDIR /src
 COPY css ./css
 COPY js ./js
@@ -7,7 +7,8 @@ COPY fonts ./fonts
 COPY build-assets.sh ./
 RUN ./build-assets.sh /src /out
 
-FROM nginx:alpine
+FROM nginx:1.31-alpine
+RUN apk upgrade --no-cache
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=assets /out/ /usr/share/nginx/html/
 
